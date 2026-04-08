@@ -1,0 +1,140 @@
+.add-transaction-content {
+    --padding-top: 0;
+    --padding-bottom: 100px;
+}
+
+.type-selector {
+    padding: 24px 16px 16px;
+
+    ion-segment {
+        --padding-bottom: 0;
+        --padding-top: 0;
+
+        ion-segment-button {
+            --padding-start: 16px;
+            --padding-end: 16px;
+            --border-radius: 12px;
+
+            ion-icon {
+                margin-right: 8px;
+            }
+        }
+    }
+}
+
+.amount-card {
+    margin: 24px 16px;
+    border-radius: 16px;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    min-height: 160px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    &.expense {
+        background: linear-gradient(135deg, rgba(255, 107, 107, 0.1), rgba(255, 107, 107, 0.05));
+        border-top: 4px solid #ff6b6b;
+    }
+
+    &.income {
+        background: linear-gradient(135deg, rgba(0, 200, 150, 0.1), rgba(0, 200, 150, 0.05));
+        border-top: 4px solid #00c896;
+    }
+}
+
+.amount-content {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0;
+    width: 100%;
+    gap: 8px;
+}
+
+.currency-symbol {
+    font-size: 32px;
+    font-weight: 700;
+    color: #989aa2;
+}
+
+.amount-input {
+    --padding-start: 0;
+    --padding-end: 0;
+    font-size: 48px;
+    font-weight: 700;
+    text-align: center;
+    color: #222428;
+
+    @media (prefers-color-scheme: dark) {
+        color: #ffffff;
+    }
+
+    &::placeholder {
+        color: #989aa2;
+    }
+}
+
+.form-section {
+    padding: 0 16px 16px;
+}
+
+.form-item {
+    --padding-start: 0;
+    --padding-end: 0;
+    --inner-padding-start: 0;
+    --inner-padding-end: 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.08);
+
+    @media (prefers-color-scheme: dark) {
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+
+    &:last-child {
+        border-bottom: none;
+    }
+
+    ion-label {
+        font-weight: 600;
+        margin-bottom: 8px;
+        color: #222428;
+
+        @media (prefers-color-scheme: dark) {
+            color: #ffffff;
+        }
+    }
+
+    ion-input,
+    ion-select {
+        --padding-start: 0;
+        --padding-end: 0;
+        font-size: 16px;
+    }
+
+    ion-input::part(native) {
+        padding: 8px 0 !important;
+    }
+}
+
+.button-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16px;
+    background-color: #ffffff;
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    margin-bottom: 50px;
+
+    @media (prefers-color-scheme: dark) {
+        background-color: #222428;
+        border-top-color: rgba(255, 255, 255, 0.08);
+    }
+}
+
+.save-button {
+    --border-radius: 12px;
+    font-weight: 600;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}

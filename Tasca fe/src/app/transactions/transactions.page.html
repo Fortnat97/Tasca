@@ -1,0 +1,53 @@
+<ion-header>
+    <ion-toolbar color="primary">
+        <ion-title class="toolbar-title">Movimenti</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+    <ion-searchbar placeholder="Cerca..." class="search-bar" [(ngModel)]="searchText"></ion-searchbar>
+
+    <div class="chips-container">
+        <ion-chip *ngFor="let category of categories" [class.active]="selectedCategory === category"
+            (click)="selectCategory(category)">
+            <ion-label>{{ category }}</ion-label>
+        </ion-chip>
+    </div>
+
+    <ion-list class="transactions-list">
+        <ng-container *ngFor="let dateGroup of groupedTransactionsList">
+            <div class="date-header">
+                <p>{{ formatDateHeader(dateGroup.date) }}</p>
+            </div>
+
+            <ion-item-sliding *ngFor="let t of dateGroup.transactions">
+                <ion-item lines="none" class="transaction-item">
+                    <div class="transaction-content">
+                        <div class="transaction-icon" [style.background-color]="getCategoryColor(t.category)">
+                            <ion-icon [icon]="getCategoryIcon(t.category)"></ion-icon>
+                        </div>
+
+                        <div class="transaction-info">
+                            <p class="transaction-name">{{ t.description }}</p>
+                            <p class="transaction-account">{{ t.category }}</p>
+                        </div>
+
+                        <div class="transaction-amount" [class.expense]="t.type === 'EXPENSE' || t.type === 'expense'">
+                            {{ (t.type === 'EXPENSE' || t.type === 'expense') ? '-' : '+' }} €{{ formatAmount(t.amount)
+                            }}
+                        </div>
+                    </div>
+                </ion-item>
+
+                <ion-item-options side="end">
+                    <ion-item-option color="warning" (click)="editTransaction(t)">
+                        <ion-icon slot="icon-only" [icon]="editIcon"></ion-icon>
+                    </ion-item-option>
+                    <ion-item-option color="danger" (click)="deleteTransaction(t)">
+                        <ion-icon slot="icon-only" [icon]="deleteIcon"></ion-icon>
+                    </ion-item-option>
+                </ion-item-options>
+            </ion-item-sliding>
+        </ng-container>
+    </ion-list>
+</ion-content>

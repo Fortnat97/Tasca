@@ -1,0 +1,8 @@
+<ion-app>
+    <ng-container *ngIf="user$ | async as user; else loginPage">
+        <ion-router-outlet></ion-router-outlet>
+    </ng-container>
+    <ng-template #loginPage>
+        <app-login></app-login>
+    </ng-template>
+</ion-app>

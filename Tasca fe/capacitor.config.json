@@ -1,0 +1,13 @@
+{
+    "appId": "it.tasca.personal-finance",
+    "appName": "Tasca",
+    "webDir": "www",
+    "server": {
+        "androidScheme": "https"
+    },
+    "plugins": {
+        "SplashScreen": {
+            "launchShowDuration": 0
+        }
+    }
+}

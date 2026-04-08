@@ -1,0 +1,49 @@
+# Node modules and dependencies
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build outputs
+www/
+dist/
+out-tsc/
+
+# IDEs and editors
+.idea/
+.project
+.classpath
+.c9/
+*.launch
+.settings/
+*.sublime-workspace
+
+# VS Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Miscellaneous
+/.angular
+.sass-cache/
+connect.lock
+coverage/
+libpeerconnection.log
+testlocalhost
+webtorrent.log
+.DS_Store
+Thumbs.db
+
+# System files
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Capacitor
+.cap
+capacitor-plugins
+
+# Environment
+.env
+.env.local

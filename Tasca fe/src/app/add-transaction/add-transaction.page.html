@@ -1,0 +1,82 @@
+<ion-header>
+    <ion-toolbar color="primary">
+        <ion-title class="toolbar-title">Aggiungi Transazione</ion-title>
+        <ion-button slot="end" fill="clear" (click)="closeModal()">
+            <ion-icon slot="icon-only" [icon]="closeIcon"></ion-icon>
+        </ion-button>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="add-transaction-content">
+    <!-- Type Selector -->
+    <div class="type-selector">
+        <ion-segment [(ngModel)]="transactionType" color="primary" (ionChange)="onTypeChange()">
+            <ion-segment-button value="expense">
+                <ion-icon [icon]="arrowUpIcon"></ion-icon>
+                <ion-label>Uscita</ion-label>
+            </ion-segment-button>
+            <ion-segment-button value="income">
+                <ion-icon [icon]="arrowDownIcon"></ion-icon>
+                <ion-label>Entrata</ion-label>
+            </ion-segment-button>
+        </ion-segment>
+    </div>
+
+    <!-- Amount Input -->
+    <ion-card [class]="transactionType" class="amount-card">
+        <ion-card-content class="amount-content">
+            <div class="currency-symbol">€</div>
+            <ion-input [(ngModel)]="amount" type="number" placeholder="0,00" class="amount-input"
+                inputmode="decimal"></ion-input>
+        </ion-card-content>
+    </ion-card>
+
+    <!-- Description -->
+    <div class="form-section">
+        <ion-item lines="none" class="form-item">
+            <ion-label position="stacked">Descrizione</ion-label>
+            <ion-input [(ngModel)]="description" placeholder="Es. Cena con amici" type="text"></ion-input>
+        </ion-item>
+    </div>
+
+    <!-- Category Selector -->
+    <div class="form-section">
+        <ion-item lines="none" class="form-item">
+            <ion-label position="stacked">Categoria</ion-label>
+            <ion-select [(ngModel)]="selectedCategory" placeholder="Seleziona categoria" interface="popover">
+                <ion-select-option *ngFor="let category of categories" [value]="category">
+                    {{ getCategoryEmoji(category) }} {{ category }}
+                </ion-select-option>
+            </ion-select>
+        </ion-item>
+    </div>
+
+    <!-- Account Selector -->
+    <div class="form-section">
+        <ion-item lines="none" class="form-item">
+            <ion-label position="stacked">Conto</ion-label>
+            <ion-select [(ngModel)]="selectedAccount" placeholder="Seleziona conto" interface="popover">
+                <ion-select-option *ngFor="let account of accounts" [value]="account">
+                    {{ account }}
+                </ion-select-option>
+            </ion-select>
+        </ion-item>
+    </div>
+
+    <!-- Date Picker -->
+    <div class="form-section">
+        <ion-item lines="none" class="form-item">
+            <ion-label position="stacked">Data</ion-label>
+            <ion-input [(ngModel)]="selectedDate" type="date"></ion-input>
+        </ion-item>
+    </div>
+
+    <!-- Save Button -->
+    <div class="button-container">
+        <ion-button expand="block" size="large" [color]="transactionType === 'income' ? 'success' : 'danger'"
+            (click)="saveTransaction()" class="save-button">
+            <ion-icon slot="start" [icon]="transactionType === 'income' ? arrowDownIcon : arrowUpIcon"></ion-icon>
+            Salva {{ transactionType === 'income' ? 'Entrata' : 'Uscita' }}
+        </ion-button>
+    </div>
+</ion-content>

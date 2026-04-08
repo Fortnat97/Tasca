@@ -1,0 +1,77 @@
+// Ionic Variables
+:root {
+    // Primary color - Viola
+    --ion-color-primary: #6C63FF;
+    --ion-color-primary-rgb: 108, 99, 255;
+    --ion-color-primary-contrast: #ffffff;
+    --ion-color-primary-contrast-rgb: 255, 255, 255;
+    --ion-color-primary-shade: #5a52e0;
+    --ion-color-primary-tint: #7b73ff;
+
+    // Accent color - Verde menta (Entrate)
+    --ion-color-success: #00C896;
+    --ion-color-success-rgb: 0, 200, 150;
+    --ion-color-success-contrast: #ffffff;
+    --ion-color-success-contrast-rgb: 255, 255, 255;
+    --ion-color-success-shade: #009570;
+    --ion-color-success-tint: #1acfa1;
+
+    // Danger color - Rosso corallo (Uscite)
+    --ion-color-danger: #FF6B6B;
+    --ion-color-danger-rgb: 255, 107, 107;
+    --ion-color-danger-contrast: #ffffff;
+    --ion-color-danger-contrast-rgb: 255, 255, 255;
+    --ion-color-danger-shade: #e05555;
+    --ion-color-danger-tint: #ff7a7a;
+
+    // Colori aggiuntivi
+    --ion-color-warning: #FFB800;
+    --ion-color-info: #00D0FF;
+    --ion-color-light: #f4f5f8;
+    --ion-color-medium: #989aa2;
+    --ion-color-dark: #222428;
+
+    // Custom colors per categorie
+    --color-cibo: #FF9F43;
+    --color-trasporti: #5DADE2;
+    --color-svago: #F8B195;
+    --color-stipendio: #00C896;
+    --color-shopping: #E91E63;
+    --color-utilita: #9C27B0;
+    --color-salute: #00BCD4;
+    --color-altro: #795548;
+}
+
+// Dark mode
+@media (prefers-color-scheme: dark) {
+    :root {
+        --ion-color-dark: #ffffff;
+        --ion-color-light: #222428;
+        --ion-background-color: #1a1a1a;
+        --ion-text-color: #ffffff;
+    }
+}
+
+// Font weights
+$font-weight-light: 300;
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+
+// Border radius
+$border-radius-sm: 8px;
+$border-radius-md: 12px;
+$border-radius-lg: 16px;
+
+// Shadow
+$shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.08);
+$shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+$shadow-lg: 0 8px 24px rgba(0, 0, 0, 0.15);
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;

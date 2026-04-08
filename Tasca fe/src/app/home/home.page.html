@@ -1,0 +1,106 @@
+<ion-header>
+    <ion-toolbar color="primary">
+        <ion-title class="toolbar-title">Tasca 👛</ion-title>
+    </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="home-content">
+    <div class="greeting-section">
+        <h1>Buongiorno, {{ getUsername() }} 👋</h1>
+        <p>{{ currentDate }}</p>
+    </div>
+
+    <ion-card class="balance-card">
+        <ion-card-content>
+            <div class="balance-content">
+                <p class="balance-label">Saldo Disponibile</p>
+                <h2 class="balance-amount">
+                    € {{ formatAmount((saldoService.saldo$ | async)?.saldoAttuale || 0) }}
+                </h2>
+                <div class="balance-trend" [class.positive]="true">
+                    <ion-icon [icon]="trendingUpIcon"></ion-icon>
+                    <span>Dati aggiornati in tempo reale</span>
+                </div>
+            </div>
+        </ion-card-content>
+    </ion-card>
+
+    <ion-grid class="summary-grid">
+        <ion-row>
+            <ion-col size="6">
+                <ion-card class="summary-card income">
+                    <ion-card-content>
+                        <div class="summary-icon">
+                            <ion-icon [icon]="arrowDownIcon" color="success"></ion-icon>
+                        </div>
+                        <p class="summary-label">Entrate Mese</p>
+                        <h3 class="summary-amount">
+                            € {{ formatAmount((saldoService.saldo$ | async)?.saldoInEntrata || 0) }}
+                        </h3>
+                    </ion-card-content>
+                </ion-card>
+            </ion-col>
+            <ion-col size="6">
+                <ion-card class="summary-card expense">
+                    <ion-card-content>
+                        <div class="summary-icon">
+                            <ion-icon [icon]="arrowUpIcon" color="danger"></ion-icon>
+                        </div>
+                        <p class="summary-label">Uscite Mese</p>
+                        <h3 class="summary-amount">
+                            € {{ formatAmount((saldoService.saldo$ | async)?.saldoInUscita || 0) }}
+                        </h3>
+                    </ion-card-content>
+                </ion-card>
+            </ion-col>
+        </ion-row>
+    </ion-grid>
+
+    <div class="section-header">
+        <h3>Ultimi Movimenti</h3>
+    </div>
+
+    <ion-list class="recent-transactions">
+        <ion-item *ngFor="let t of (transactionService.transactions$ | async)" lines="none">
+            <div class="transaction-item">
+                <div class="transaction-icon" [style.background-color]="getCategoryColor(t.category)">
+                    <ion-icon [icon]="getIconByCategory(t.category)"></ion-icon>
+                </div>
+                <div class="transaction-details">
+                    <p class="transaction-name">{{ t.description }}</p>
+                    <p class="transaction-category">{{ t.category }}</p>
+                </div>
+                <div class="transaction-amount" [class.expense]="t.type === 'expense' || t.type === 'EXPENSE'">
+                    € {{ formatAmount(t.amount) }}
+                </div>
+            </div>
+        </ion-item>
+    </ion-list>
+
+    <ion-card class="budget-card">
+        <ion-card-header>
+            <ion-card-title>Budget del Mese</ion-card-title>
+        </ion-card-header>
+        <ion-card-content>
+            <div class="budget-info">
+                <p class="budget-label">
+                    € {{ formatAmount((saldoService.saldo$ | async)?.saldoInUscita || 0) }} / {{
+                    formatAmount((saldoService.saldo$ | async)?.saldoInEntrata || 0) }}
+                </p>
+                <p class="budget-percentage">
+                    {{ (((saldoService.saldo$ | async)?.saldoInUscita || 0) / 1200 * 100) | number:'1.0-0' }}%
+                    utilizzato
+                </p>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill"
+                    [style.width.%]="((saldoService.saldo$ | async)?.saldoInUscita || 0) / ((saldoService.saldo$ | async)?.saldoInEntrata || 0) * 100">
+                </div>
+            </div>
+            <p class="budget-remaining">
+                Disponibili: € {{ formatAmount(((saldoService.saldo$ | async)?.saldoInEntrata || 0) -
+                ((saldoService.saldo$ | async)?.saldoInUscita || 0)) }}
+            </p>
+        </ion-card-content>
+    </ion-card>
+</ion-content>
